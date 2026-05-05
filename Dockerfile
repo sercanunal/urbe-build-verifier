@@ -18,7 +18,7 @@ RUN apt-get update \
   && curl -fsSL "https://github.com/trufflesecurity/trufflehog/releases/download/v${TRUFFLEHOG_VERSION}/trufflehog_${TRUFFLEHOG_VERSION}_linux_${trufflehog_arch}.tar.gz" \
     | tar -xz -C /usr/local/bin trufflehog \
   && chmod +x /usr/local/bin/gitleaks /usr/local/bin/trufflehog \
-  && apt-get purge -y --auto-remove curl tar gzip \
+  && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 
 COPY package.json ./
